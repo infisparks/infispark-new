@@ -31,6 +31,7 @@ export default function Navbar({ onBookDemo }: NavbarProps) {
     { title: "Home", href: "/" },
     { title: "Services", href: "/services" },
     { title: "Why Infispark", href: "/#why-infispark" },
+    { title: "Founders", href: "/#founders" },
     { title: "Contact", href: "/#contact" },
   ];
 

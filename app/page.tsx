@@ -4,6 +4,7 @@ import { useState } from "react";
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
 import WhyInfispark from "./components/WhyInfispark";
+import FoundersSection from "./components/FoundersSection";
 import ContactFooter from "./components/ContactFooter";
 import BookDemoModal from "./components/BookDemoModal";
 import GoToTop from "./components/GoToTop";
@@ -17,6 +18,7 @@ export default function Home() {
       <main>
         <HeroSection onBookDemo={() => setDemoOpen(true)} />
         <WhyInfispark />
+        <FoundersSection />
         <ContactFooter />
         
         {/* Semantic SEO Section */}
