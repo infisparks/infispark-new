@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
-import { Outfit } from "next/font/google";
+import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
-const outfit = Outfit({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-  variable: "--font-outfit",
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space",
   display: "swap",
 });
 
@@ -16,20 +21,23 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   title: {
-    default: "INFISPARK TECHNOLOGIES LLP | Custom Software Development & IT Solutions Company India",
-    template: "%s | Infispark"
+    default: "INFISPARK | Best Custom Software Development & AI Agency in Mumbai, India",
+    template: "%s | Infispark Mumbai"
   },
   description:
-    "INFISPARK TECHNOLOGIES LLP is India's leading custom software development and IT solutions provider. We design bespoke web platforms, cross-platform mobile apps, AI-integrated software, e-commerce systems, and official WhatsApp API integrations.",
+    "INFISPARK TECHNOLOGIES LLP is Mumbai's premier custom software development and AI agency (BKC, Bandra). We build bespoke web platforms, mobile apps, enterprise SaaS, e-commerce systems, and WhatsApp Business API integrations.",
   keywords: [
-    "custom software development",
-    "IT solutions company India",
-    "custom software developer",
-    "custom mobile app development",
-    "custom web systems",
-    "ecommerce custom software",
-    "AI integration software",
-    "Infispark custom software",
+    "software agency in Mumbai",
+    "custom software development company Mumbai",
+    "best software company in Mumbai",
+    "AI software development Mumbai",
+    "mobile app development company Mumbai",
+    "web development agency Bandra BKC Mumbai",
+    "custom software developer India",
+    "enterprise SaaS development Mumbai",
+    "ecommerce software development Mumbai",
+    "WhatsApp Business API provider Mumbai",
+    "Infispark Technologies LLP",
     "Shaikh Mudassir",
     "Moin Zariwala"
   ],
@@ -96,9 +104,40 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: "INFISPARK TECHNOLOGIES LLP",
+    url: "https://infisparks.com",
+    logo: "https://infisparks.com/newlogo-clean.png",
+    image: "https://infisparks.com/whatsap.webp",
+    description:
+      "Mumbai's premier custom software development, mobile app, enterprise SaaS, and AI integration agency based in BKC, Bandra.",
+    telephone: "+91-99583-99157",
+    email: "infisparks@gmail.com",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "BKC G-Block, Bandra East",
+      addressLocality: "Mumbai",
+      addressRegion: "Maharashtra",
+      postalCode: "400051",
+      addressCountry: "IN",
+    },
+    areaServed: ["Mumbai", "Navi Mumbai", "Thane", "India", "Global"],
+    founders: [
+      { "@type": "Person", name: "Shaikh Mudassir" },
+      { "@type": "Person", name: "Moin Zariwala" },
+    ],
+    priceRange: "$$",
+  };
+
   return (
-    <html lang="en" className={`${outfit.variable} antialiased`}>
+    <html lang="en" className={`${plusJakarta.variable} ${spaceGrotesk.variable} antialiased`}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         {children}
         <Analytics />
       </body>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
+import SolutionsShowcase from "./components/SolutionsShowcase";
 import WhyInfispark from "./components/WhyInfispark";
 import FoundersSection from "./components/FoundersSection";
 import ContactFooter from "./components/ContactFooter";
@@ -17,19 +18,22 @@ export default function Home() {
       <Navbar onBookDemo={() => setDemoOpen(true)} />
       <main>
         <HeroSection onBookDemo={() => setDemoOpen(true)} />
+        <SolutionsShowcase onBookDemo={() => setDemoOpen(true)} />
         <WhyInfispark />
         <FoundersSection />
         <ContactFooter />
         
-        {/* Semantic SEO Section */}
-        <section style={{ display: "none" }}>
-          <h2>Custom Software Development & IT Solutions in India</h2>
-          <p>INFISPARK TECHNOLOGIES LLP provides custom software development, mobile application design, e-commerce storefront architectures, and AI integrations for growing enterprises and SMBs. Led by Shaikh Mudassir and Moin Zariwala, we craft fast, user-friendly, and secure digital platforms.</p>
+        {/* Accessible Semantic SEO Section */}
+        <section className="sr-only" aria-label="Mumbai Software Agency Overview">
+          <h2>Best Custom Software Development &amp; AI Agency in Mumbai, India</h2>
+          <p>
+            INFISPARK TECHNOLOGIES LLP is a leading custom software agency in BKC, Bandra, Mumbai providing bespoke web development, mobile app engineering, e-commerce platforms, hospital &amp; pathology lab software, and AI workflow automation for enterprises across Mumbai and India.
+          </p>
           <ul>
-            <li>Top Custom Software Development Agency</li>
-            <li>Enterprise Web & Mobile App Engineers</li>
-            <li>E-commerce Storefront Architectures</li>
-            <li>AI Integrations & Automation Workflows</li>
+            <li>Custom Software Development Company in Mumbai</li>
+            <li>Enterprise Web &amp; Mobile App Engineers in BKC Bandra</li>
+            <li>E-commerce Storefront &amp; SaaS Architectures</li>
+            <li>AI Integrations &amp; WhatsApp Business API Automation</li>
           </ul>
         </section>
       </main>

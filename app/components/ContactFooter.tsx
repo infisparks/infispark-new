@@ -595,11 +595,11 @@ export default function ContactFooter() {
           {/* Col 1 */}
           <div style={{ maxWidth: 340 }}>
             <Image
-              src="/logo.png"
+              src="/newlogo-clean.png"
               alt="Infispark"
-              width={100}
-              height={32}
-              style={{ objectFit: "contain", marginBottom: "clamp(12px, 1.8vw, 18px)" }}
+              width={140}
+              height={34}
+              style={{ objectFit: "contain", objectPosition: "left", marginBottom: "clamp(12px, 1.8vw, 18px)" }}
             />
             <p
               style={{

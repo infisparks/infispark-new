@@ -1,8 +1,10 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { X, User, Mail, Building, Phone, ArrowRight, CheckCircle2 } from "lucide-react";
-import { useState } from "react";
+import { X, User, Mail, Building, Phone, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { useState, useEffect } from "react";
+import { db } from "../lib/firebase";
+import { ref, set } from "firebase/database";
 
 interface BookDemoModalProps {
   isOpen: boolean;
@@ -10,10 +12,97 @@ interface BookDemoModalProps {
 }
 
 export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
-  const [focused, setFocused] = useState<string | null>(null);
+  const [formData, setFormData] = useState({
+    name: "",
+    company: "",
+    email: "",
+    phone: "",
+  });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { id, value } = e.target;
+    const key = id.replace("modal-", "");
+    setFormData((prev) => ({ ...prev, [key]: value }));
+    if (errors[key]) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next[key];
+        return next;
+      });
+    }
+  };
+
+  const validate = () => {
+    const next: Record<string, string> = {};
+    if (!formData.name.trim()) next.name = "Full Name is required";
+    if (!formData.company.trim()) next.company = "Company Name is required";
+    if (!formData.email.trim()) {
+      next.email = "Work Email is required";
+    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+      next.email = "Enter a valid email";
+    }
+    if (!formData.phone.trim()) next.phone = "Contact Number is required";
+    setErrors(next);
+    return Object.keys(next).length === 0;
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!validate()) return;
+
+    setIsSubmitting(true);
+    const quoteId = `QTE-${Date.now()}-${Math.floor(1000 + Math.random() * 9000)}`;
+    const payload = {
+      id: quoteId,
+      name: formData.name,
+      company: formData.company,
+      email: formData.email,
+      phone: formData.phone,
+      source: "BookDemoModal",
+      submittedAt: new Date().toLocaleDateString("en-IN", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+    };
+
+    set(ref(db, `contacts/${quoteId}`), payload)
+      .then(() => {
+        setIsSubmitting(false);
+        setIsSubmitted(true);
+        setFormData({ name: "", company: "", email: "", phone: "" });
+      })
+      .catch((err) => {
+        console.error("Error submitting quote modal:", err);
+        setIsSubmitting(false);
+        setErrors({ submit: "Unable to submit right now. Please try again." });
+      });
+  };
+
+  const handleResetAndClose = () => {
+    setIsSubmitted(false);
+    setErrors({});
+    onClose();
+  };
 
   const stats = [
-    { label: "Timeline", value: "4-8 Weeks" },
+    { label: "Timeline", value: "4–8 Weeks" },
     { label: "Ownership", value: "100% Custom Code" },
     { label: "Developer Support", value: "24/7 Active SLA" },
   ];
@@ -21,152 +110,221 @@ export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div 
-          onClick={onClose}
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 2000,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "20px",
-            background: "rgba(15, 23, 42, 0.6)",
-            backdropFilter: "blur(10px)",
-          }}
+        <div
+          onClick={handleResetAndClose}
+          className="fixed inset-0 z-[2000] flex items-center justify-center bg-slate-900/60 p-0 sm:p-5 backdrop-blur-md"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            initial={{ opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, scale: 0.96, y: 16 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e: React.MouseEvent) => e.stopPropagation()}
-            style={{
-              position: "relative",
-              width: "100%",
-              maxWidth: "920px",
-              background: "#FFFFFF",
-              borderRadius: "40px",
-              border: "1px solid rgba(0, 0, 0, 0.05)",
-              boxShadow: "0 60px 150px -20px rgba(0,0,0,0.15)",
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(350px, 1fr))",
-              overflow: "hidden",
-            }}
-            className="modal-container"
+            className="relative grid h-[100dvh] w-full max-w-4xl grid-cols-1 overflow-y-auto bg-white sm:h-auto sm:max-h-[90dvh] sm:rounded-3xl sm:border sm:border-[#E5E7EB] sm:shadow-2xl lg:grid-cols-12"
           >
-            {/* Left Side: Info */}
-            <div className="modal-left" style={{ padding: "clamp(32px, 5vw, 52px)", background: "linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, transparent 100%)", position: "relative" }}>
-               <div className="section-badge" style={{ marginBottom: 24, fontSize: "0.7rem", backgroundColor: 'rgba(99, 102, 241, 0.08)' }}>FREE CONSULTATION</div>
-               <h2 style={{ fontSize: "clamp(1.5rem, 4vw, 2.2rem)", fontWeight: 800, color: "var(--text-main)", marginBottom: 14, letterSpacing: "-0.04em", lineHeight: 1.1 }}>Step into the <br /> <span style={{ background: "linear-gradient(135deg, var(--color-primary) 0%, var(--color-purple) 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Future of Custom Tech</span></h2>
-               <p style={{ color: "var(--text-dim)", fontSize: "clamp(0.78rem, 1.5vw, 0.9rem)", marginBottom: 36, maxWidth: 340, lineHeight: 1.6, fontWeight: 500 }}>
-                 Discover how INFISPARK can build, deploy, and maintain bespoke software systems tailored for your operations.
-               </p>
+            {/* Left Side: Info (desktop/tablet) */}
+            <div className="hidden lg:flex lg:col-span-5 flex-col justify-between bg-[#F5F6F8] p-8 border-r border-[#E5E7EB]">
+              <div>
+                <span className="section-badge mb-5">FREE CONSULTATION</span>
+                <h2 className="mb-3 text-3xl font-extrabold leading-tight tracking-tight text-[#111827]">
+                  Step into the{" "}
+                  <span className="gradient-text-teal">Future of Custom Tech</span>
+                </h2>
+                <p className="mb-8 text-sm font-medium leading-relaxed text-[#6B7280]">
+                  Discover how INFISPARK can build, deploy, and maintain bespoke software systems tailored for your operations.
+                </p>
 
-               <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-                 {stats.map(stat => (
-                   <div key={stat.label} style={{ display: "flex", alignItems: "center", gap: 16 }}>
-                      <div style={{ width: 10, height: 10, borderRadius: "50%", background: "var(--color-primary)" }} />
+                <div className="space-y-4">
+                  {stats.map((stat) => (
+                    <div
+                      key={stat.label}
+                      className="flex items-center gap-3.5 rounded-xl border border-[#E5E7EB] bg-white p-3.5"
+                    >
+                      <div className="h-2.5 w-2.5 rounded-full bg-[#0066FF] shrink-0" />
                       <div>
-                        <div style={{ color: "var(--text-main)", fontSize: "1.1rem", fontWeight: 700 }}>{stat.value}</div>
-                        <div style={{ color: "var(--text-dim)", fontSize: "0.8rem", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase" }}>{stat.label}</div>
+                        <div className="text-sm font-bold text-[#111827]">{stat.value}</div>
+                        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">
+                          {stat.label}
+                        </div>
                       </div>
-                   </div>
-                 ))}
-               </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="pt-6 text-xs font-medium text-[#6B7280]">
+                Direct response within 24 hours · 100% confidential
+              </div>
             </div>
 
             {/* Right Side: Form */}
-            <div className="modal-right" style={{ padding: "clamp(28px, 4.5vw, 52px)", borderLeft: "1px solid rgba(0, 0, 0, 0.03)", position: "relative" }}>
-               <button 
-                 onClick={onClose}
-                 style={{ position: "absolute", top: 24, right: 30, color: "var(--text-muted)", background: "transparent", border: "none", cursor: "pointer", transition: "color 0.3s" }}
-                 onMouseEnter={(e) => e.currentTarget.style.color = "var(--color-primary)"}
-                 onMouseLeave={(e) => e.currentTarget.style.color = "var(--text-muted)"}
-               >
-                 <X size={28} />
-               </button>
+            <div className="lg:col-span-7 flex flex-col justify-between p-5 sm:p-8">
+              {/* Mobile & Desktop Header */}
+              <div className="mb-5 flex items-start justify-between gap-4 border-b border-[#E5E7EB] pb-4 lg:border-b-0 lg:pb-0">
+                <div>
+                  <span className="section-badge mb-2 lg:hidden">FREE CONSULTATION</span>
+                  <h3 className="text-xl font-extrabold text-[#111827] sm:text-2xl">
+                    Request a Free Quote
+                  </h3>
+                  <p className="mt-1 text-xs font-medium text-[#6B7280] sm:text-sm">
+                    Tell us about your project and our engineering team will get back to you.
+                  </p>
+                </div>
 
-               <form style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-                 <ModalInput label="Full Name" icon={<User size={18} />} type="text" id="name" placeholder="John Doe" focused={focused==="name"} onFocus={()=>setFocused("name")} onBlur={()=>setFocused(null)} />
-                 <ModalInput label="Company Name" icon={<Building size={18} />} type="text" id="company" placeholder="Enter Company Name" focused={focused==="company"} onFocus={()=>setFocused("company")} onBlur={()=>setFocused(null)} />
-                 <ModalInput label="Work Email" icon={<Mail size={18} />} type="email" id="email" placeholder="john@company.com" focused={focused==="email"} onFocus={()=>setFocused("email")} onBlur={()=>setFocused(null)} />
-                 <ModalInput label="Contact Number" icon={<Phone size={18} />} type="text" id="phone" placeholder="+91 XXXX XXXX XXX" focused={focused==="phone"} onFocus={()=>setFocused("phone")} onBlur={()=>setFocused(null)} />
+                <button
+                  type="button"
+                  onClick={handleResetAndClose}
+                  aria-label="Close modal"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white text-[#6B7280] hover:border-indigo-300 hover:text-[#4F46E5] transition-colors cursor-pointer"
+                >
+                  <X size={18} />
+                </button>
+              </div>
 
-                 <button
-                   type="submit"
-                   className="glow-btn-primary"
-                   style={{ 
-                     padding: "clamp(12px, 2vw, 16px)", 
-                     borderRadius: "50px", 
-                     border: "none", 
-                     color: "#fff", 
-                     fontSize: "clamp(0.8rem, 1.5vw, 0.9rem)", 
-                     fontWeight: 700, 
-                     display: "flex", 
-                     alignItems: "center", 
-                     justifyContent: "center", 
-                     gap: 10,
-                     marginTop: 12,
-                     cursor: "pointer"
-                   }}
-                 >
-                   Request a Free Quote
-                   <ArrowRight size={20} strokeWidth={2.5} />
-                 </button>
-               </form>
+              {isSubmitted ? (
+                <div className="my-auto flex flex-col items-center justify-center py-10 text-center">
+                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200">
+                    <CheckCircle2 size={28} />
+                  </div>
+                  <h4 className="mb-2 text-xl font-bold text-[#111827]">Quote Request Received</h4>
+                  <p className="mb-6 max-w-sm text-sm font-medium text-[#6B7280]">
+                    Thank you! Our solution architect will reach out to you within 24 hours.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleResetAndClose}
+                    className="glow-btn-primary w-full sm:w-auto px-6 py-3 text-sm font-semibold text-white border-0 cursor-pointer"
+                  >
+                    Done
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="flex flex-1 flex-col justify-between gap-4">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <ModalInput
+                      label="Full Name *"
+                      icon={<User size={16} />}
+                      type="text"
+                      id="modal-name"
+                      placeholder="John Doe"
+                      value={formData.name}
+                      onChange={handleChange}
+                      error={errors.name}
+                    />
+                    <ModalInput
+                      label="Company Name *"
+                      icon={<Building size={16} />}
+                      type="text"
+                      id="modal-company"
+                      placeholder="Acme Corp"
+                      value={formData.company}
+                      onChange={handleChange}
+                      error={errors.company}
+                    />
+                    <ModalInput
+                      label="Work Email *"
+                      icon={<Mail size={16} />}
+                      type="email"
+                      id="modal-email"
+                      placeholder="john@company.com"
+                      value={formData.email}
+                      onChange={handleChange}
+                      error={errors.email}
+                    />
+                    <ModalInput
+                      label="Contact Number *"
+                      icon={<Phone size={16} />}
+                      type="tel"
+                      id="modal-phone"
+                      placeholder="+91 98765 43210"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      error={errors.phone}
+                    />
+                  </div>
+
+                  {errors.submit && (
+                    <p className="text-xs font-semibold text-red-600">{errors.submit}</p>
+                  )}
+
+                  <div className="mt-2 flex flex-col-reverse gap-2.5 border-t border-[#E5E7EB] pt-4 sm:flex-row sm:justify-end">
+                    <button
+                      type="button"
+                      onClick={handleResetAndClose}
+                      className="w-full sm:w-auto rounded-[10px] border border-[#E5E7EB] bg-white px-5 py-3 text-sm font-semibold text-[#374151] hover:bg-[#F5F6F8] cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="glow-btn-primary inline-flex w-full sm:w-auto items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white border-0 cursor-pointer disabled:opacity-70"
+                    >
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 size={16} className="animate-spin" />
+                          Submitting...
+                        </>
+                      ) : (
+                        <>
+                          Request a Free Quote
+                          <ArrowRight size={16} strokeWidth={2.5} />
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </form>
+              )}
             </div>
           </motion.div>
         </div>
       )}
-      
-      <style jsx>{`
-        @media (max-width: 900px) {
-          .modal-container {
-             grid-template-columns: 1fr !important;
-             max-height: 85vh !important;
-             overflow-y: auto !important;
-             border-radius: 32px !important;
-          }
-          .modal-left {
-             padding: 40px !important;
-             display: none !important;
-          }
-          .modal-right {
-             padding: 40px !important;
-             border-left: none !important;
-          }
-        }
-      `}</style>
     </AnimatePresence>
   );
 }
 
-function ModalInput({ label, icon, type, id, placeholder, focused, onFocus, onBlur }: any) {
+function ModalInput({
+  label,
+  icon,
+  type,
+  id,
+  placeholder,
+  value,
+  onChange,
+  error,
+}: {
+  label: string;
+  icon: React.ReactNode;
+  type: string;
+  id: string;
+  placeholder: string;
+  value: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  error?: string;
+}) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-      <label htmlFor={id} style={{ fontSize: "0.85rem", fontWeight: 700, color: focused ? "var(--color-primary)" : "var(--text-dim)", transition: "all 0.3s ease" }}>{label}</label>
-      <div style={{ position: "relative" }}>
-        <div style={{ position: "absolute", left: 24, top: "50%", transform: "translateY(-50%)", color: focused ? "var(--color-primary)" : "var(--text-muted)", transition: "all 0.3s ease" }}>{icon}</div>
-        <input 
-          type={type} 
-          id={id} 
+    <div className="flex flex-col gap-1.5">
+      <div className="flex items-center justify-between">
+        <label htmlFor={id} className="text-xs font-semibold text-[#374151]">
+          {label}
+        </label>
+        {error && <span className="text-[11px] font-semibold text-red-600">{error}</span>}
+      </div>
+      <div className="relative">
+        <div className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9CA3AF]">
+          {icon}
+        </div>
+        <input
+          type={type}
+          id={id}
           placeholder={placeholder}
-          onFocus={onFocus}
-          onBlur={onBlur}
-          style={{ 
-            width: "100%",
-            padding: "0 24px 0 60px", 
-            height: "64px", 
-            borderRadius: "20px", 
-            background: "#F8FAFC", 
-            border: `1px solid ${focused ? "var(--color-primary)" : "rgba(0,0,0,0.05)"}`, 
-            color: "var(--text-main)", 
-            fontSize: "1.05rem", 
-            outline: "none", 
-            transition: "all 0.3s ease",
-            boxShadow: focused ? "0 10px 20px rgba(99, 102, 241, 0.05)" : "none"
-          }} 
+          value={value}
+          onChange={onChange}
+          className={`h-11 w-full rounded-[10px] border bg-[#F5F6F8]/60 pl-10 pr-3.5 text-sm font-medium text-[#111827] placeholder:text-[#9CA3AF] outline-none transition-all focus:bg-white ${
+            error
+              ? "border-red-500 focus:ring-2 focus:ring-red-500/15"
+              : "border-[#E5E7EB] focus:border-[#4F46E5] focus:ring-2 focus:ring-indigo-500/15"
+          }`}
         />
       </div>
     </div>
