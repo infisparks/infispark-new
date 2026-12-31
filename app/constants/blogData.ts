@@ -28,7 +28,7 @@ export const blogPosts = [
     `,
     author: "Shaikh Mudassir",
     date: "May 20, 2026",
-    image: "/blog/scaling-custom-software-bespoke-vs-saas.webp",
+    image: "/whatsap.webp",
     keywords: "custom software development, bespoke software, enterprise software solutions, Infispark"
   },
   {
@@ -57,7 +57,7 @@ export const blogPosts = [
     `,
     author: "Moin Zariwala",
     date: "May 15, 2026",
-    image: "/blog/building-modern-ecommerce-architecture.webp",
+    image: "/whatsap.webp",
     keywords: "ecommerce development, headless commerce, shopping cart optimization, custom web development"
   },
   {
@@ -86,7 +86,7 @@ export const blogPosts = [
     `,
     author: "Shaikh Mudassir",
     date: "May 10, 2026",
-    image: "/blog/ai-integration-enterprise-software.webp",
+    image: "/whatsap.webp",
     keywords: "AI integration, machine learning solutions, custom AI tools, enterprise automation"
   },
   {
@@ -113,7 +113,7 @@ export const blogPosts = [
     `,
     author: "Moin Zariwala",
     date: "May 05, 2026",
-    image: "/blog/cross-platform-apps-reactnative-flutter.webp",
+    image: "/whatsap.webp",
     keywords: "mobile app development, React Native agency, Flutter apps, cross-platform developers"
   },
   {
@@ -138,7 +138,7 @@ export const blogPosts = [
     `,
     author: "Editorial Team",
     date: "May 01, 2026",
-    image: "/blog/behind-scenes-infispark-founders-vision.webp",
+    image: "/whatsap.webp",
     keywords: "Infispark founders, Shaikh Mudassir, Moin Zariwala, custom software company Mumbai"
   }
 ];

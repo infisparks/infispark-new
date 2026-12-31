@@ -1,8 +1,17 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { X, User, Mail, Building, Phone, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
-import { useState, useEffect } from "react";
+import {
+  X,
+  User,
+  Mail,
+  Building,
+  Phone,
+  ArrowRight,
+  CheckCircle2,
+  Loader2,
+} from "lucide-react";
+import { useState, useEffect, useRef } from "react";
 import { db } from "../lib/firebase";
 import { ref, set } from "firebase/database";
 
@@ -22,7 +31,10 @@ export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
+  const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
+    if (isOpen) dialog.current?.showModal();
+    else dialog.current?.close();
     if (isOpen) {
       document.body.style.overflow = "hidden";
     } else {
@@ -102,7 +114,7 @@ export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
   };
 
   const stats = [
-    { label: "Timeline", value: "4–8 Weeks" },
+    { label: "Timeline", value: "4–12 Weeks" },
     { label: "Ownership", value: "100% Custom Code" },
     { label: "Developer Support", value: "24/7 Active SLA" },
   ];
@@ -110,7 +122,18 @@ export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div
+        <dialog
+          ref={dialog}
+          aria-label="Request a free quote"
+          onCancel={handleResetAndClose}
+          style={{
+            maxWidth: "none",
+            maxHeight: "none",
+            width: "100%",
+            height: "100%",
+            padding: 0,
+            border: 0,
+          }}
           onClick={handleResetAndClose}
           className="fixed inset-0 z-[2000] flex items-center justify-center bg-slate-900/60 p-0 sm:p-5 backdrop-blur-md"
         >
@@ -127,11 +150,12 @@ export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
               <div>
                 <span className="section-badge mb-5">FREE CONSULTATION</span>
                 <h2 className="mb-3 text-3xl font-extrabold leading-tight tracking-tight text-[#111827]">
-                  Step into the{" "}
-                  <span className="gradient-text-teal">Future of Custom Tech</span>
+                  Plan your{" "}
+                  <span className="gradient-text-teal">software project</span>
                 </h2>
                 <p className="mb-8 text-sm font-medium leading-relaxed text-[#6B7280]">
-                  Discover how INFISPARK can build, deploy, and maintain bespoke software systems tailored for your operations.
+                  We’ll discuss your goals, recommend a technical approach and
+                  estimate the cost of your build.
                 </p>
 
                 <div className="space-y-4">
@@ -142,7 +166,9 @@ export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                     >
                       <div className="h-2.5 w-2.5 rounded-full bg-[#0066FF] shrink-0" />
                       <div>
-                        <div className="text-sm font-bold text-[#111827]">{stat.value}</div>
+                        <div className="text-sm font-bold text-[#111827]">
+                          {stat.value}
+                        </div>
                         <div className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">
                           {stat.label}
                         </div>
@@ -162,12 +188,15 @@ export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
               {/* Mobile & Desktop Header */}
               <div className="mb-5 flex items-start justify-between gap-4 border-b border-[#E5E7EB] pb-4 lg:border-b-0 lg:pb-0">
                 <div>
-                  <span className="section-badge mb-2 lg:hidden">FREE CONSULTATION</span>
+                  <span className="section-badge mb-2 lg:hidden">
+                    FREE CONSULTATION
+                  </span>
                   <h3 className="text-xl font-extrabold text-[#111827] sm:text-2xl">
                     Request a Free Quote
                   </h3>
                   <p className="mt-1 text-xs font-medium text-[#6B7280] sm:text-sm">
-                    Tell us about your project and our engineering team will get back to you.
+                    Tell us about your project and our engineering team will get
+                    back to you.
                   </p>
                 </div>
 
@@ -186,9 +215,12 @@ export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                   <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200">
                     <CheckCircle2 size={28} />
                   </div>
-                  <h4 className="mb-2 text-xl font-bold text-[#111827]">Quote Request Received</h4>
+                  <h4 className="mb-2 text-xl font-bold text-[#111827]">
+                    Quote Request Received
+                  </h4>
                   <p className="mb-6 max-w-sm text-sm font-medium text-[#6B7280]">
-                    Thank you! Our solution architect will reach out to you within 24 hours.
+                    Thank you! Our solution architect will reach out to you
+                    within 24 hours.
                   </p>
                   <button
                     type="button"
@@ -199,7 +231,10 @@ export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="flex flex-1 flex-col justify-between gap-4">
+                <form
+                  onSubmit={handleSubmit}
+                  className="flex flex-1 flex-col justify-between gap-4"
+                >
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <ModalInput
                       label="Full Name *"
@@ -244,7 +279,9 @@ export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                   </div>
 
                   {errors.submit && (
-                    <p className="text-xs font-semibold text-red-600">{errors.submit}</p>
+                    <p className="text-xs font-semibold text-red-600">
+                      {errors.submit}
+                    </p>
                   )}
 
                   <div className="mt-2 flex flex-col-reverse gap-2.5 border-t border-[#E5E7EB] pt-4 sm:flex-row sm:justify-end">
@@ -277,7 +314,7 @@ export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
               )}
             </div>
           </motion.div>
-        </div>
+        </dialog>
       )}
     </AnimatePresence>
   );
@@ -308,7 +345,11 @@ function ModalInput({
         <label htmlFor={id} className="text-xs font-semibold text-[#374151]">
           {label}
         </label>
-        {error && <span className="text-[11px] font-semibold text-red-600">{error}</span>}
+        {error && (
+          <span className="text-[11px] font-semibold text-red-600">
+            {error}
+          </span>
+        )}
       </div>
       <div className="relative">
         <div className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9CA3AF]">

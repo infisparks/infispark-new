@@ -39,7 +39,7 @@ export const services: Service[] = [
     title: "E-commerce Custom Software",
     description: "High-performance e-commerce solutions built to scale. Seamless payments, inventory sync, and multi-channel sales.",
     icon: React.createElement(ShoppingBag, { className: "text-indigo-600", size: 32 }),
-    image: "/service/ecommerce-software.webp",
+    image: "/whatsap.webp",
     features: ["Secure Checkout", "Inventory Management", "Custom Admin Dashboard", "Multi-payment Gateway"],
     slug: "ecommerce-software",
     detailedContent: [
@@ -67,7 +67,7 @@ export const services: Service[] = [
     title: "Cross-Platform Mobile Apps",
     description: "Stunning iOS and Android mobile apps crafted using React Native or Flutter. High performance and native experiences.",
     icon: React.createElement(Smartphone, { className: "text-indigo-600", size: 32 }),
-    image: "/service/mobile-app-development.webp",
+    image: "/whatsap.webp",
     features: ["Native Performance", "Offline Capability", "Push Notifications", "App Store Publishing"],
     slug: "mobile-app-development",
     detailedContent: [
@@ -81,7 +81,7 @@ export const services: Service[] = [
     title: "OTT Platform Development",
     description: "Launch your own video streaming or OTT platform with secure content delivery, subscription models, and multi-device support.",
     icon: React.createElement(Tv, { className: "text-indigo-600", size: 32 }),
-    image: "/service/ott-platform-development.webp",
+    image: "/whatsap.webp",
     features: ["Video Streaming Infrastructure", "Subscription Models (SVOD/AVOD)", "Multi-device Support", "Secure DRM Content Protection"],
     slug: "ott-platform-development",
     detailedContent: [
@@ -95,7 +95,7 @@ export const services: Service[] = [
     title: "AI-Integrated Solutions",
     description: "Harness the power of Artificial Intelligence to automate tasks, generate content, and analyze data with smart models.",
     icon: React.createElement(Brain, { className: "text-indigo-600", size: 32 }),
-    image: "/service/ai-custom-software.webp",
+    image: "/whatsap.webp",
     features: ["LLM Integration", "Predictive Analytics", "AI Assistant/Agent", "Natural Language Processing"],
     slug: "ai-custom-software",
     detailedContent: [
@@ -109,7 +109,7 @@ export const services: Service[] = [
     title: "WhatsApp API Integration",
     description: "Engage customers directly on WhatsApp. Automate notifications, customer support, and sales workflows.",
     icon: React.createElement(MessageSquare, { className: "text-indigo-600", size: 32 }),
-    image: "/service/whatsapp-api-integration.webp",
+    image: "/whatsap.webp",
     features: ["Official Business API", "Automated Notifications", "Shared Team Inbox", "Interactive Chatbots"],
     slug: "whatsapp-api-integration",
     detailedContent: [
@@ -123,7 +123,7 @@ export const services: Service[] = [
     title: "Dedicated Support & Maintenance",
     description: "Ensure your software runs 24/7 with zero downtime. Dedicated engineers for regular maintenance, backups, and feature updates.",
     icon: React.createElement(Headphones, { className: "text-indigo-600", size: 32 }),
-    image: "/service/support-and-maintenance.webp",
+    image: "/whatsap.webp",
     features: ["24/7 Server Monitoring", "Regular Backups", "Bug Fixing & Patches", "Performance Optimization"],
     slug: "support-and-maintenance",
     detailedContent: [

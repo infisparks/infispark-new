@@ -23,7 +23,7 @@ export default function GoToTop() {
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: "smooth",
+      behavior: "auto",
     });
   };
 
@@ -39,10 +39,10 @@ export default function GoToTop() {
           onClick={scrollToTop}
           style={{
             position: "fixed",
-            bottom: "40px",
-            right: "40px",
-            width: "56px",
-            height: "56px",
+            bottom: "14px",
+            right: "14px",
+            width: "44px",
+            height: "44px",
             borderRadius: "18px",
             background: "#FFFFFF",
             border: "1px solid rgba(37, 99, 235, 0.15)",
