@@ -758,21 +758,23 @@ summary::-webkit-details-marker {
     line-height: 1.62;
   }
   .actions {
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     align-items: stretch;
     width: 100%;
-    max-width: 340px;
+    max-width: 380px;
     margin: 22px auto 0;
     gap: 10px;
   }
   .actions .spark-btn {
     width: 100%;
     justify-content: center;
-    font-size: 14.5px;
-    min-height: 48px;
-    padding: 0 18px;
+    font-size: clamp(12.5px, 3.4vw, 14px);
+    min-height: 46px;
+    padding: 0 10px;
     border-radius: 12px;
-    gap: 8px;
+    gap: 6px;
+    white-space: nowrap;
   }
   .hero-metrics {
     display: grid;
