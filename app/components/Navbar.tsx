@@ -22,7 +22,6 @@ const links = [
   ["Home", "/"],
   ["Clients", "/#clients"],
   ["Services", "/services"],
-  ["Our Work", "/#work"],
   ["Healthcare", "/#healthcare"],
   ["Technology", "/#technology"],
   ["Awards", "/#awards"],
@@ -42,7 +41,6 @@ export default function Navbar() {
       const current = [
         "clients",
         "solutions",
-        "work",
         "healthcare",
         "technology",
         "awards",

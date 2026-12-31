@@ -293,8 +293,12 @@ details[open] > summary svg {
 .directory input {
   width: 100%;
 }
+.product-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
 .client-grid,
-.product-grid,
 .service-list,
 .about,
 .contact-main,
@@ -371,10 +375,11 @@ details[open] > summary svg {
 .product-grid > * > div {
   display: grid;
   place-items: center;
-  aspect-ratio: 2.1;
+  aspect-ratio: 2.35;
+  padding: 20px;
   background: linear-gradient(130deg, #f2f2ff, #e2e6ff);
-  border-radius: 18px;
-  margin-bottom: 22px;
+  border-radius: 16px;
+  margin-bottom: 18px;
   overflow: hidden;
 }
 .product-grid > *:nth-child(2) > div {
@@ -383,13 +388,20 @@ details[open] > summary svg {
 .product-grid > *:nth-child(3) > div {
   background: linear-gradient(130deg, #fff6ea, #ffe5ce);
 }
+.product-grid > *:nth-child(4) > div {
+  background: linear-gradient(130deg, #eef6ff, #dbeafe);
+}
 .product-grid img {
-  width: 72%;
+  max-width: 148px;
+  max-height: 52px;
+  width: auto;
   height: auto;
+  object-fit: contain;
   transition: transform 0.3s;
 }
 .product-grid > *:nth-child(3) img {
-  width: 55%;
+  max-width: 132px;
+  max-height: 54px;
 }
 .product-grid > *:hover img {
   transform: scale(1.06);
@@ -643,7 +655,10 @@ summary::-webkit-details-marker {
     gap: 14px;
     padding: 18px;
   }
-  .product-grid,
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
   .articles {
     gap: 15px;
   }
@@ -1921,10 +1936,34 @@ details[open] .tools-grid > div {
   background: #edfcfb;
   border-color: #80d6d2;
 }
-.health-options svg {
+.health-options svg.health-chevron {
   flex: none;
   margin-left: auto;
   color: #007670;
+}
+.health-icon-badge {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #e0f7fa 0%, #dbeafe 100%);
+  border: 1px solid #a5e8ef;
+  color: #006f72;
+  transition: transform 0.25s, background 0.25s, color 0.25s;
+}
+.health-options button:hover .health-icon-badge,
+.health-options button[aria-pressed="true"] .health-icon-badge {
+  background: linear-gradient(135deg, #007670 0%, #0284c7 100%);
+  border-color: transparent;
+  color: #ffffff;
+  transform: scale(1.05);
+}
+.health-icon-badge--lg {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
 }
 .health-options strong,
 .health figcaption strong {

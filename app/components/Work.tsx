@@ -199,7 +199,7 @@ export function Clients() {
 export function Work() {
   const { showNotice, privacyDialog } = usePrivateNotice();
   const featured = clients.filter((c) =>
-    ["first-option", "armee", "mumbra-pizza"].includes(c.logo ?? ""),
+    ["first-option", "armee", "mumbra-pizza", "investarise"].includes(c.logo ?? ""),
   );
   return (
     <section className="block-space stage" id="work">

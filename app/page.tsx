@@ -3,7 +3,7 @@
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
 import SolutionsShowcase from "./components/SolutionsShowcase";
-import { Clients, Work } from "./components/Work";
+import { Clients } from "./components/Work";
 import Healthcare from "./components/Healthcare";
 import Awards from "./components/Awards";
 import Technology from "./components/Technology";
@@ -19,7 +19,6 @@ export default function Home() {
         <HeroSection />
         <Clients />
         <SolutionsShowcase />
-        <Work />
         <Healthcare />
         <Technology />
         <Awards />

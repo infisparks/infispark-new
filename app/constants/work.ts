@@ -31,7 +31,6 @@ export const clients: Client[] = [
     "Finance",
     "Investment and financial management platform.",
     "investarise",
-    "https://www.investariseglobal.com/",
   ],
   [
     "Noori Group",
@@ -79,7 +78,6 @@ export const clients: Client[] = [
     "Enterprise",
     "Business software and industrial automation.",
     "maden",
-    "https://www.madenmulticorp.com/",
   ],
   [
     "ZA Legal",
