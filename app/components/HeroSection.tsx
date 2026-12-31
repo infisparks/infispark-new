@@ -1,15 +1,16 @@
 import Image from "next/image";
 import { ArrowRight, ArrowDown } from "lucide-react";
+
 export default function HeroSection() {
   return (
     <section id="hero" className="spark-hero">
       <div className="stage">
         <div className="intro">
-          <div className="kicker">Software development company</div>
+          <div className="kicker">Software development company · Mumbai</div>
           <h1>
-            Custom software
+            Smart Systems for
             <br />
-            <span>built to scale.</span>
+            <span>Modern Operations.</span>
           </h1>
           <p>
             We design and build web platforms, mobile apps and AI tools that
@@ -17,11 +18,25 @@ export default function HeroSection() {
           </p>
           <div className="actions">
             <a className="spark-btn" href="#contact">
-              Start a Project <ArrowRight size={19} />
+              Start a Project <ArrowRight size={18} />
             </a>
-            <a className="spark-btn ghost" href="#work">
-              Explore Our Work <ArrowDown size={18} />
+            <a className="spark-btn ghost" href="#solutions">
+              Explore Solutions <ArrowDown size={17} />
             </a>
+          </div>
+          <div className="hero-metrics" aria-label="Key highlights">
+            <div>
+              <strong>25+</strong>
+              <span>Clients</span>
+            </div>
+            <div>
+              <strong>99.99%</strong>
+              <span>Uptime SLA</span>
+            </div>
+            <div>
+              <strong>100%</strong>
+              <span>Custom Code</span>
+            </div>
           </div>
         </div>
         <Image

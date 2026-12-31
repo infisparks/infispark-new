@@ -199,6 +199,31 @@ summary {
   margin-top: 34px;
   gap: 16px;
 }
+.hero-metrics {
+  display: inline-grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 28px;
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid #dde6f3;
+}
+.hero-metrics strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.hero-metrics span {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #5b6d8a;
+}
 .ghost {
   color: var(--ink);
   background: #ffffffc9;
@@ -694,57 +719,86 @@ summary::-webkit-details-marker {
   }
   .spark-hero {
     background: radial-gradient(
-      ellipse 82% 53% at 52% 80%,
-      #cce4ff,
-      #f3f8ff 75%,
-      #fff
+      ellipse 95% 55% at 50% 18%,
+      #e6f1ff 0%,
+      #f6f9ff 58%,
+      #ffffff 100%
     );
   }
   .spark-hero .stage {
     display: block;
-    padding: 54px 0 0;
+    min-height: auto;
+    padding: 30px 20px 24px;
     text-align: center;
   }
   .intro .kicker {
     justify-content: center;
-    font-size: 10px;
-    gap: 9px;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    gap: 8px;
+    margin-bottom: 14px;
   }
   .intro .kicker:before,
   .intro .kicker:after {
     content: "";
     height: 2px;
-    width: 20px;
+    width: 16px;
     background: var(--blue);
   }
   .spark-hero h1 {
-    font-size: min(10.8vw, 66px);
-    margin: 19px 0;
-    line-height: 1.14;
+    font-size: clamp(32px, 8.8vw, 44px);
+    margin: 12px 0 14px;
+    line-height: 1.09;
+    letter-spacing: -0.038em;
   }
   .intro p {
-    max-width: 490px;
-    margin: auto;
-    font-size: 16px;
+    max-width: 340px;
+    margin: 0 auto;
+    font-size: 15px;
+    line-height: 1.62;
   }
   .actions {
-    justify-content: center;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 340px;
+    margin: 22px auto 0;
     gap: 10px;
-    margin-top: 24px;
   }
   .actions .spark-btn {
-    font-size: clamp(12px, 3.3vw, 15px);
-    min-height: 49px;
-    padding: 0 4%;
+    width: 100%;
+    justify-content: center;
+    font-size: 14.5px;
+    min-height: 48px;
+    padding: 0 18px;
+    border-radius: 12px;
     gap: 8px;
+  }
+  .hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    width: 100%;
+    max-width: 340px;
+    margin: 22px auto 0;
+    padding-top: 16px;
+  }
+  .hero-metrics strong {
+    font-size: 17px;
+  }
+  .hero-metrics span {
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
   }
   .spark-art {
     position: relative;
     right: auto;
-    width: min(115%, 540px);
-    left: 50%;
-    transform: translateX(-50%);
-    margin: 8px 0 0;
+    left: auto;
+    transform: none;
+    width: 100%;
+    max-width: 380px;
+    margin: 20px auto 0;
+    opacity: 0.94;
   }
   .partners {
     padding: 28px 0 18px;
